@@ -4,6 +4,15 @@
  */
 export const DEFAULT_BASE_URL = 'https://api.cinetpay.net'
 
+/** URL de l'API CinetPay en production */
+export const PRODUCTION_BASE_URL = 'https://api.cinetpay.co'
+
+/** Préfixe des clés API sandbox */
+export const API_KEY_PREFIX_TEST = 'sk_test_'
+
+/** Préfixe des clés API production */
+export const API_KEY_PREFIX_LIVE = 'sk_live_'
+
 /** TTL par défaut du cache token : 23h (marge de sécurité sous les 86400s de l'API) */
 export const DEFAULT_TOKEN_TTL = 82800
 
@@ -12,7 +21,11 @@ export const DEFAULT_TIMEOUT = 30_000
 
 /** Identifiants API pour un pays donné */
 export interface CountryCredentials {
-  /** Clé API fournie par CinetPay pour ce pays */
+  /**
+   * Clé API fournie par CinetPay pour ce pays.
+   * - Sandbox : commence par `sk_test_`
+   * - Production : commence par `sk_live_`
+   */
   apiKey: string
   /** Mot de passe API fourni par CinetPay pour ce pays */
   apiPassword: string
@@ -64,9 +77,12 @@ export interface ClientConfig {
 
   /**
    * URL de base de l'API CinetPay. Doit utiliser HTTPS (sauf localhost).
-   * - Sandbox : `https://api.cinetpay.net`
-   * - Production : `https://api.cinetpay.co`
-   * @default "https://api.cinetpay.net" (Sandbox)
+   * - Sandbox : `https://api.cinetpay.net` (clés `sk_test_...`)
+   * - Production : `https://api.cinetpay.co` (clés `sk_live_...`)
+   *
+   * Si omis, le SDK détecte automatiquement l'environnement à partir
+   * du préfixe des clés API : `sk_test_` → sandbox, `sk_live_` → production.
+   * @default Auto-détecté depuis les clés API
    */
   baseUrl?: string
 

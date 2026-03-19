@@ -22,8 +22,11 @@ export type {
 
 export {
   DEFAULT_BASE_URL,
+  PRODUCTION_BASE_URL,
   DEFAULT_TOKEN_TTL,
   DEFAULT_TIMEOUT,
+  API_KEY_PREFIX_TEST,
+  API_KEY_PREFIX_LIVE,
 } from './types/config'
 
 // Constants

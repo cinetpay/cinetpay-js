@@ -17,23 +17,41 @@ SDK JavaScript/TypeScript universel pour l'API CinetPay v1 — paiements et tran
 
 ## Environnements
 
-| Environnement | URL de base | Usage |
-|---------------|-------------|-------|
-| **Sandbox** | `https://api.cinetpay.net` | Tests et développement |
-| **Production** | `https://api.cinetpay.co` | Transactions réelles |
+| Environnement | URL de base | Préfixe clé API | Usage |
+|---------------|-------------|-----------------|-------|
+| **Sandbox** | `https://api.cinetpay.net` | `sk_test_...` | Tests et développement |
+| **Production** | `https://api.cinetpay.co` | `sk_live_...` | Transactions réelles |
+
+Le SDK **détecte automatiquement** l'environnement à partir du préfixe de vos clés API :
 
 ```typescript
-// Sandbox (par défaut)
+// Sandbox — auto-détecté via sk_test_, pointe vers api.cinetpay.net
 const client = new CinetPayClient({
-  credentials: { ... },
+  credentials: {
+    CI: { apiKey: 'sk_test_abc123', apiPassword: '...' },
+  },
 })
 
-// Production
+// Production — auto-détecté via sk_live_, pointe vers api.cinetpay.co
+const client = new CinetPayClient({
+  credentials: {
+    CI: { apiKey: 'sk_live_xyz789', apiPassword: '...' },
+  },
+})
+
+// Vous pouvez aussi forcer le baseUrl explicitement
 const client = new CinetPayClient({
   credentials: { ... },
   baseUrl: 'https://api.cinetpay.co',
 })
 ```
+
+### Protections
+
+Le SDK émet des **erreurs dans les logs** si :
+- Vous mélangez des clés `sk_test_` et `sk_live_` entre différents pays
+- Vous utilisez une clé `sk_test_` avec l'URL de production (ou inversement)
+- Votre clé ne commence ni par `sk_test_` ni par `sk_live_`
 
 ## Installation
 
