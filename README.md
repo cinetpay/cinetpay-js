@@ -623,6 +623,20 @@ app.post('/webhook', async (req, res) => {
 | `0704` | `+2250707070704` | Pending 3s puis échec |
 | `0706` | `+2250707070706` | Pending infini |
 
+## Écosystème CinetPay
+
+`cinetpay-js` fait partie d'un écosystème complet de SDKs officiels :
+
+| Package | Langage | Installation | Description |
+|---|---|---|---|
+| [`cinetpay-js`](https://www.npmjs.com/package/cinetpay-js) | TypeScript/Node.js | `npm install cinetpay-js` | SDK backend — paiements, transferts, solde |
+| [`cinetpay-python`](https://pypi.org/project/cinetpay-python/) | Python | `pip install cinetpay-python` | SDK backend — sync + async, Django/FastAPI/Flask |
+| [`cinetpay-go`](https://github.com/cinetpay/cinetpay-go) | Go | `go get github.com/cinetpay/cinetpay-go` | SDK backend — zero dep, net/http, context.Context |
+| [`cinetpay-seamless`](https://www.npmjs.com/package/cinetpay-seamless) | JavaScript | `npm install cinetpay-seamless` | SDK frontend — popup checkout inline, event listeners |
+| [`cinetpay-mcp`](https://www.npmjs.com/package/cinetpay-mcp) | TypeScript | `npx cinetpay-mcp` | MCP Server — intégration Claude, Cursor, AI assistants |
+| [`cinetpay-laravel-sdk`](https://github.com/cinetpay/cinetpay-laravel-sdk) | PHP | `composer require cinetpay/laravel-sdk` | SDK Laravel |
+| [`cinetpay-woocommerce`](https://github.com/cinetpay/cinetpay-woocommerce) | PHP | Plugin WordPress | Gateway WooCommerce |
+
 ## Support
 
 Pour toute question ou problème lié à l'API CinetPay : **support@cinetpay.com**
